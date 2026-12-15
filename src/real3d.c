@@ -519,7 +519,6 @@ static unsigned wrap_axis(long i, unsigned size, int mirror)
 /* Bilinear. Each texel's colour is first taken from whichever neighbour is
  * more opaque, so a cut-out's transparent texels do not bleed dark into its
  * edge. Returns -1 when the texture was never uploaded. */
-static int64_t sample(const struct tri_s *tr, double u, double v, double lod);
 
 /* ---- the triangle queue ------------------------------------------------ */
 typedef struct tri_s {
@@ -543,6 +542,8 @@ typedef struct tri_s {
     uint8_t shine;          /* shininess 0..3 (word 6) */
     uint8_t r, g, b;
 } tri_t;
+
+static int64_t sample(const tri_t *tr, double u, double v, double lod);
 
 static tri_t *g_tris;
 
